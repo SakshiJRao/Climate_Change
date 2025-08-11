@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Climate Change Data Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CLIMATE CHANGE DATA ANALYSIS</h1>
+  </header>
+  
+  <nav>
+    <select id="city-select">
+      <option value="">Locations</option>
+    </select>
+    <select id="table-select">
+      <option value="">Parameter</option>
+      <option value="climate-data">Climate Data</option>
+      <option value="temperature-anomalies">Temperature Anomalies</option>
+      <option value="emission-data">Emission Data</option>
+      <option value="sea-level-data">Sea Level Data</option>
+      <option value="climate-event">Climate Events</option>
+      <option value="population-data">Population Data</option>
+    </select>
+  </nav>
+
+  <main id="content">
+    <div id="locations" class="section table-container"></div>
+    <div id="climate-data" class="section table-container"></div>
+    <div id="weather-stations" class="section table-container"></div>
+    <div id="emission-data" class="section table-container"></div>
+    <div id="sea-level-data" class="section table-container"></div>
+    <div id="climate-event" class="section table-container"></div>
+    <div id="population-data" class="section table-container"></div>
+    <div id="temperature-anomalies" class="section table-container"></div>
+  </main>
+
+  <div class="align-sections">
+    <div class="description">
+      <h2>About Climate Change</h2>
+      <p>Climate change refers to long-term shifts and alterations in temperature and weather patterns, primarily due to human activities, such as burning fossil fuels, deforestation, and industrial processes. These activities increase greenhouse gas emissions, leading to global warming and other environmental impacts.</p>
+    </div>
+  
+    <div class="comments-section">
+      <h2>Leave a Comment</h2>
+      <textarea id="comment-box" rows="4" cols="50" placeholder="Enter your comment here..."></textarea><br>
+      <button id="submit-comment">Submit</button>
+      <div id="comments"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

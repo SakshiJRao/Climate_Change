@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Details</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Details</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="climate-data.html">Climate Data</a>
+    <a href="weather-stations.html">Weather Stations</a>
+    <a href="emission-data.html">Emission Data</a>
+    <a href="sea-level-data.html">Sea Level Data</a>
+    <a href="climate-event.html">Climate Events</a>
+    <a href="population-data.html">Population Data</a>
+    <a href="temperature-anomalies.html">Temperature Anomalies</a>
+  </nav>
+
+  <div class="table-container">
+    <table id="details-table">
+      <thead>
+        <!-- Table headers will be inserted dynamically -->
+      </thead>
+      <tbody>
+        <!-- Table rows will be inserted dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const table = urlParams.get('table');
+      const id = urlParams.get('id');
+      const detailsTable = document.querySelector('#details-table');
+
+      if (table && id) {
+        fetch(`http://localhost:3000/details?table=${table}&id=${id}`)
+          .then(response => response.json())
+          .then(data => {
+            if (data.length > 0) {
+              const headers = Object.keys(data[0]);
+              const tableHead = document.querySelector('#details-table thead');
+              tableHead.innerHTML = '<tr>' + headers.map(header => `<th>${header}</th>`).join('') + '</tr>';
+
+              const tableBody = document.querySelector('#details-table tbody');
+              tableBody.innerHTML = data.map(row => 
+                '<tr>' + headers.map(header => `<td>${row[header]}</td>`).join('') + '</tr>'
+              ).join('');
+            }
+          })
+          .catch(error => console.error('Error fetching details:', error));
+      }
+    });
+  </script>
+</body>
+</html>

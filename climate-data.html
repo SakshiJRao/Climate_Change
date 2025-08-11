@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Climate Data</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Climate Data</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="locations.html">Locations</a>
+    <a href="weather-stations.html">Weather Stations</a>
+    <a href="emission-data.html">Emission Data</a>
+    <a href="sea-level-data.html">Sea Level Data</a>
+    <a href="climate-event.html">Climate Events</a>
+    <a href="population-data.html">Population Data</a>
+    <a href="temperature-anomalies.html">Temperature Anomalies</a>
+  </nav>
+
+  <div class="table-container">
+    <table id="climate-data-table">
+      <thead>
+        <tr>
+          <th>ClimateDataID</th>
+          <th>LocationID</th>
+          <th>Year</th>
+          <th>Temperature</th>
+          <th>Precipitation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data will be populated by script -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      fetch('http://localhost:3000/climate_data')
+        .then(response => response.json())
+        .then(data => {
+          const tableBody = document.querySelector('#climate-data-table tbody');
+          data.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${row.ClimateDataID}</td>
+              <td><a href="details.html?table=locations&id=${row.LocationID}">${row.LocationID}</a></td>
+              <td>${row.Year}</td>
+              <td>${row.Temperature}</td>
+              <td>${row.Precipitation}</td>
+            `;
+            tableBody.appendChild(tr);
+          });
+        })
+        .catch(error => console.error('Error fetching data:', error));
+    });
+  </script>
+</body>
+</html>
